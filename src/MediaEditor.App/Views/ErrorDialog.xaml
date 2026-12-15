@@ -1,0 +1,14 @@
+<Window x:Class="MediaEditor.App.Views.ErrorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MP3/MP4 Düzenleyici" Width="560" SizeToContent="Height" MaxHeight="600"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="MessageText" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <Expander x:Name="DetailsExpander" Header="Ayrıntılar">
+            <TextBox x:Name="DetailsText" IsReadOnly="True" FontFamily="Consolas" Height="260"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" />
+        </Expander>
+        <Button Content="Tamam" HorizontalAlignment="Right" IsDefault="True" IsCancel="True" Click="Ok_Click" Margin="0,12,0,0" />
+    </StackPanel>
+</Window>

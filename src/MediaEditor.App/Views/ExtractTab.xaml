@@ -1,0 +1,35 @@
+<UserControl x:Class="MediaEditor.App.Views.ExtractTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:MediaEditor.App.Views"
+             AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver">
+    <DockPanel Margin="12">
+        <v:JobProgressBar DockPanel.Dock="Bottom" DataContext="{Binding Job}" />
+        <StackPanel IsEnabled="{Binding CanEdit}">
+            <TextBlock Text="Bir MP4 videonun sesini MP3 olarak kaydeder." Margin="0,0,0,8" />
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Aç..." Command="{Binding OpenCommand}" />
+                <TextBlock Text="Dosya: " FontWeight="SemiBold" />
+                <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <TextBlock Text="{Binding DurationText}" Foreground="DimGray" Margin="0,4" />
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Başlangıç" Margin="0,0,8,0" />
+                <TextBox Grid.Column="1" Text="{Binding StartText, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Column="2" Text="boş = dosyanın başı" Foreground="DimGray" Margin="4,0" />
+                <TextBlock Grid.Row="1" Text="Bitiş" Margin="0,0,8,0" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EndText, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="boş = dosyanın sonu" Foreground="DimGray" Margin="4,0" />
+            </Grid>
+            <Button Content="Kaydet..." HorizontalAlignment="Right" Command="{Binding SaveCommand}" FontWeight="SemiBold" Margin="4,12,4,4" />
+        </StackPanel>
+    </DockPanel>
+</UserControl>

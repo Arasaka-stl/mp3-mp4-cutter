@@ -1,0 +1,51 @@
+<UserControl x:Class="MediaEditor.App.Views.CutTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:MediaEditor.App.Views"
+             AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Vis" />
+    </UserControl.Resources>
+    <DockPanel Margin="12">
+        <DockPanel DockPanel.Dock="Top">
+            <Button DockPanel.Dock="Right" Content="Aç..." Command="{Binding OpenCommand}" IsEnabled="{Binding CanEdit}" />
+            <TextBlock Text="Dosya: " FontWeight="SemiBold" />
+            <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+
+        <v:JobProgressBar DockPanel.Dock="Bottom" DataContext="{Binding Job}" />
+
+        <StackPanel DockPanel.Dock="Bottom" IsEnabled="{Binding CanEdit}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Başlangıç" Margin="0,0,8,0" />
+                <TextBox Grid.Column="1" Text="{Binding StartText, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="2" Content="Burası" Click="SetStartHere" ToolTip="Oynatıcının şu anki konumunu başlangıç yap" />
+                <TextBlock Grid.Row="1" Text="Bitiş" Margin="0,0,8,0" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EndText, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Row="1" Grid.Column="2" Content="Burası" Click="SetEndHere" ToolTip="Oynatıcının şu anki konumunu bitiş yap" />
+            </Grid>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Content="Bu aralığı tut" IsChecked="True" GroupName="mode" />
+                <RadioButton Content="Bu aralığı sil" IsChecked="{Binding IsDeleteMode}" GroupName="mode" />
+            </StackPanel>
+            <v:AudioOptionsPanel DataContext="{Binding Audio}"
+                                 IsEnabled="{Binding DataContext.HasAudio, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            <CheckBox Content="Tam hassas kesim (daha yavaş)" IsChecked="{Binding Precise}" />
+            <TextBlock Text="Hızlı modda kesim en yakın anahtar kareye denk gelir; silinen kısım biraz kısa olabilir."
+                       Foreground="DimGray" TextWrapping="Wrap" Margin="4,0,4,4"
+                       Visibility="{Binding ShowKeyframeNote, Converter={StaticResource Vis}}" />
+            <Button Content="Kaydet..." HorizontalAlignment="Right" Command="{Binding SaveCommand}" FontWeight="SemiBold" />
+        </StackPanel>
+
+        <v:PreviewPlayer x:Name="Player" Margin="0,8" />
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,32 @@
+# Build outputs
+bin/
+obj/
+publish/
+TestResults/
+*.binlog
+
+# IDE / user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Agent tooling scratch
+.superpowers/
+
+# FFmpeg binaries are not committed (see src/MediaEditor.App/ffmpeg/README.md)
+src/MediaEditor.App/ffmpeg/*
+!src/MediaEditor.App/ffmpeg/README.md
+
+# Release archives and large media belong in GitHub Releases, not the repo
+*.zip
+*.7z
+*.mp3
+*.mp4
+*.wav
+
+# Secrets
+.env
+*.pfx
+*.snk

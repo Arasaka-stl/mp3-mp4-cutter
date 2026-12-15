@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MediaEditor.App/MediaEditor.App.csproj" />
+    <Project Path="src/MediaEditor.Core/MediaEditor.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MediaEditor.Core.Tests/MediaEditor.Core.Tests.csproj" />
+  </Folder>
+</Solution>
