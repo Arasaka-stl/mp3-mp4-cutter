@@ -1,5 +1,16 @@
-# MP3/MP4 Düzenleyici
+# MP3/MP4 Düzenleyici (MP3/MP4 Cutter)
 
+**English:** A small Windows app to cut MP3 and MP4 files, delete a section from the middle, join files,
+adjust volume and fade, and extract the audio of an MP4 as MP3. FFmpeg does the work.
+Download the ready-to-run package (no install, FFmpeg included) from [Releases](../../releases):
+`MP3MP4Duzenleyici-win-x64.zip`. The UI is in Turkish. Source code is [MIT](LICENSE) licensed;
+the bundled FFmpeg is GPL v3, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Build: .NET 10 SDK, put `ffmpeg.exe` and `ffprobe.exe` in `src/MediaEditor.App/ffmpeg/`,
+then `dotnet run --project src/MediaEditor.App`. Tests: `dotnet test`.
+
+---
+
+**Türkçe:**
 MP3 ve MP4 dosyalarını kesmek, ortasından parça silmek, birleştirmek, ses seviyesini ve fade'i ayarlamak,
 MP4'ün sesini MP3 olarak çıkarmak için küçük bir Windows uygulaması. İşi FFmpeg yapar.
 
